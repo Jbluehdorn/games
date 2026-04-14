@@ -9,6 +9,17 @@ if (!persistentId) {
   sessionStorage.setItem('jeopardy-player-id', persistentId);
 }
 
+// --- AUDIO ---
+const playerAudio = {
+  correct: new Audio('/public/audio/correct.mp3'),
+  wrong: new Audio('/public/audio/wrong.mp3')
+};
+
+function playSound(sound) {
+  sound.currentTime = 0;
+  sound.play().catch(() => {});
+}
+
 // --- PAGE MANAGEMENT ---
 function showPage(pageId) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -199,5 +210,13 @@ socket.on('buzz-in', (data) => {
   // Another player buzzed in
   if (playerState && data.playerId !== socket.id) {
     document.getElementById('buzz-feedback').textContent = `${data.playerName} buzzed in!`;
+  }
+});
+
+socket.on('question-result', (result) => {
+  if (result === 'correct') {
+    playSound(playerAudio.correct);
+  } else if (result === 'wrong') {
+    playSound(playerAudio.wrong);
   }
 });

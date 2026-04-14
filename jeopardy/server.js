@@ -180,17 +180,17 @@ function createServer() {
 
     socket.on('host-mark-correct', (playerId) => {
       game.markCorrect(playerId);
-      broadcastState();
+      io.emit('state-update', { host: game.getHostState() });
     });
 
     socket.on('host-mark-wrong', (playerId) => {
       game.markWrong(playerId);
-      broadcastState();
+      io.emit('state-update', { host: game.getHostState() });
     });
 
     socket.on('host-undo-mark', (playerId) => {
       game.undoMark(playerId);
-      broadcastState();
+      io.emit('state-update', { host: game.getHostState() });
     });
 
     socket.on('host-reopen-buzzing', () => {
@@ -199,6 +199,14 @@ function createServer() {
     });
 
     socket.on('host-close-question', () => {
+      // Send each player their result before closing
+      const marks = game.lastMark || {};
+      for (const pid of game.playerOrder) {
+        const sid = persistentToSocket[pid];
+        if (sid && marks[pid]) {
+          io.to(sid).emit('question-result', marks[pid]);
+        }
+      }
       game.closeQuestion();
       broadcastState();
     });
@@ -219,12 +227,19 @@ function createServer() {
     });
 
     socket.on('host-mark-final-correct', () => {
+      const pid = game.playerOrder[game.finalRevealIndex];
       game.markFinalCorrect();
+      // Send result to the player's device
+      const sid = persistentToSocket[pid];
+      if (sid) io.to(sid).emit('question-result', 'correct');
       broadcastState();
     });
 
     socket.on('host-mark-final-wrong', () => {
+      const pid = game.playerOrder[game.finalRevealIndex];
       game.markFinalWrong();
+      const sid = persistentToSocket[pid];
+      if (sid) io.to(sid).emit('question-result', 'wrong');
       broadcastState();
     });
 

@@ -3,6 +3,28 @@ const socket = io();
 let currentState = null;
 let selectedGame = null;
 let answerRevealed = false;
+let previousPhase = null;
+let previousActiveQuestion = null;
+
+// --- AUDIO ---
+const audio = {
+  buzzer: new Audio('/public/audio/buzzer_sound.mp3'),
+  correct: new Audio('/public/audio/correct.mp3'),
+  wrong: new Audio('/public/audio/wrong.mp3'),
+  newQuestion: new Audio('/public/audio/new_question.mp3'),
+  finalJeopardy: new Audio('/public/audio/final_jeopardy.mp3')
+};
+audio.finalJeopardy.loop = true;
+
+function playSound(sound) {
+  sound.currentTime = 0;
+  sound.play().catch(() => {});
+}
+
+function stopSound(sound) {
+  sound.pause();
+  sound.currentTime = 0;
+}
 
 // --- PAGE MANAGEMENT ---
 function showPage(pageId) {
@@ -321,19 +343,28 @@ socket.on('state-update', (data) => {
       renderBoard(state);
       renderPlayerCards(state.players, state.currentBuzzPlayerId);
       if (state.activeQuestion) {
+        // Play new question sound when a new question appears
+        if (!previousActiveQuestion || previousActiveQuestion.question !== state.activeQuestion.question) {
+          playSound(audio.newQuestion);
+        }
         showQuestionOverlay(state);
       } else {
         document.getElementById('question-overlay').style.display = 'none';
       }
+      previousActiveQuestion = state.activeQuestion;
       break;
 
     case 'final-lobby':
+      stopSound(audio.finalJeopardy);
       document.getElementById('final-category').textContent = state.finalJeopardy?.category || '';
       renderWagerStatus(state);
       document.getElementById('btn-start-final-q').disabled = !state.allWagersPlaced;
       break;
 
     case 'final-question':
+      if (previousPhase !== 'final-question') {
+        playSound(audio.finalJeopardy);
+      }
       document.getElementById('final-q-category').textContent = state.finalJeopardy?.category || '';
       document.getElementById('final-question-text').textContent = state.finalJeopardy?.question || '';
       renderAnswerStatus(state);
@@ -341,18 +372,21 @@ socket.on('state-update', (data) => {
       break;
 
     case 'final-results':
+      stopSound(audio.finalJeopardy);
       renderFinalReveal(state);
       break;
 
     case 'game-results':
+      stopSound(audio.finalJeopardy);
       renderGameResults(state);
       break;
   }
+
+  previousPhase = state.phase;
 });
 
 socket.on('buzz-in', (data) => {
-  // Play buzz sound placeholder
-  console.log(`BUZZ: ${data.playerName}`);
+  playSound(audio.buzzer);
   // Highlight the player card
   document.querySelectorAll('.player-card').forEach(card => {
     card.classList.remove('buzzed');
