@@ -1,0 +1,160 @@
+{
+    "title": "Classic Trivia Night",
+    "categories": [
+        {
+            "title": "Potent Potables",
+            "questions": {
+                "100": {
+                    "question": "This cocktail combines vodka, coffee liqueur, and cream.",
+                    "answer": "What is a White Russian?"
+                },
+                "200": {
+                    "question": "This Mexican spirit is made from the blue agave plant.",
+                    "answer": "What is tequila?"
+                },
+                "300": {
+                    "question": "This French region is the only place that can legally produce its namesake sparkling wine.",
+                    "answer": "What is Champagne?"
+                },
+                "400": {
+                    "question": "This cocktail of bourbon, sugar, bitters, and a cherry is a staple of any bar.",
+                    "answer": "What is an Old Fashioned?"
+                },
+                "500": {
+                    "question": "This Japanese rice wine is traditionally served warm or cold.",
+                    "answer": "What is sake?"
+                }
+            }
+        },
+        {
+            "title": "World Capitals",
+            "questions": {
+                "100": {
+                    "question": "This city is the capital of France.",
+                    "answer": "What is Paris?"
+                },
+                "200": {
+                    "question": "This South American capital sits at over 11,000 feet elevation.",
+                    "answer": "What is Quito (or Bogotá)?"
+                },
+                "300": {
+                    "question": "This city replaced Kyoto as Japan's capital in 1868.",
+                    "answer": "What is Tokyo?"
+                },
+                "400": {
+                    "question": "This Australian capital was purpose-built as a compromise between Sydney and Melbourne.",
+                    "answer": "What is Canberra?"
+                },
+                "500": {
+                    "question": "This tiny European capital shares its name with the country it governs.",
+                    "answer": "What is Luxembourg?"
+                }
+            }
+        },
+        {
+            "title": "Science & Nature",
+            "questions": {
+                "100": {
+                    "question": "This is the chemical symbol for gold.",
+                    "answer": "What is Au?"
+                },
+                "200": {
+                    "question": "This planet is known as the Red Planet.",
+                    "answer": "What is Mars?"
+                },
+                "300": {
+                    "question": "This organelle is known as the powerhouse of the cell.",
+                    "answer": "What is the mitochondria?"
+                },
+                "400": {
+                    "question": "This scientist published the theory of general relativity in 1915.",
+                    "answer": "Who is Albert Einstein?"
+                },
+                "500": {
+                    "question": "This subatomic particle was theorized in 1964 and confirmed in 2012 at CERN.",
+                    "answer": "What is the Higgs boson?"
+                }
+            }
+        },
+        {
+            "title": "Pop Culture",
+            "questions": {
+                "100": {
+                    "question": "This band performed 'Bohemian Rhapsody'.",
+                    "answer": "Who is Queen?"
+                },
+                "200": {
+                    "question": "This 1994 film follows the life journey of a man sitting on a bench.",
+                    "answer": "What is Forrest Gump?"
+                },
+                "300": {
+                    "question": "This streaming service released 'Stranger Things'.",
+                    "answer": "What is Netflix?"
+                },
+                "400": {
+                    "question": "This video game plumber has been Nintendo's mascot since the 1980s.",
+                    "answer": "Who is Mario?"
+                },
+                "500": {
+                    "question": "This author created the wizarding world of Harry Potter.",
+                    "answer": "Who is J.K. Rowling?"
+                }
+            }
+        },
+        {
+            "title": "History",
+            "questions": {
+                "100": {
+                    "question": "This document declared American independence in 1776.",
+                    "answer": "What is the Declaration of Independence?"
+                },
+                "200": {
+                    "question": "This ancient wonder was located in Giza, Egypt.",
+                    "answer": "What is the Great Pyramid?"
+                },
+                "300": {
+                    "question": "This wall divided East and West Berlin until 1989.",
+                    "answer": "What is the Berlin Wall?"
+                },
+                "400": {
+                    "question": "This explorer is credited with the first circumnavigation of the Earth.",
+                    "answer": "Who is Ferdinand Magellan?"
+                },
+                "500": {
+                    "question": "This 1215 English document limited the power of the king.",
+                    "answer": "What is the Magna Carta?"
+                }
+            }
+        },
+        {
+            "title": "Food & Drink",
+            "questions": {
+                "100": {
+                    "question": "This Italian dish consists of flat dough topped with sauce, cheese, and toppings.",
+                    "answer": "What is pizza?"
+                },
+                "200": {
+                    "question": "This spice gives curry its distinctive yellow color.",
+                    "answer": "What is turmeric?"
+                },
+                "300": {
+                    "question": "This French cooking term means 'everything in its place' for ingredient prep.",
+                    "answer": "What is mise en place?"
+                },
+                "400": {
+                    "question": "This grain is the most consumed staple food for over half the world's population.",
+                    "answer": "What is rice?"
+                },
+                "500": {
+                    "question": "This high-end Japanese beef is known for extreme marbling.",
+                    "answer": "What is Wagyu (or Kobe) beef?"
+                }
+            }
+        }
+    ],
+    "final_jeopardy": {
+        "category": "Famous Authors",
+        "question": "Despite spending his days in rainy Seattle, this author created one of science fiction's most iconic desert planets in his 1965 novel.",
+        "answer": "Who is Frank Herbert?"
+    }
+}

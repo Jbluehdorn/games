@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeopardy! - Host</title>
+  <link rel="stylesheet" href="/public/pico.min.css">
+  <link rel="stylesheet" href="/public/host.css">
+</head>
+<body>
+  <div id="app">
+    <!-- CONFIG PAGE -->
+    <div id="page-config" class="page active">
+      <div class="config-container">
+        <h1 class="jeopardy-title">JEOPARDY!</h1>
+
+        <!-- Ngrok setup (shown only if no token) -->
+        <div id="ngrok-setup" class="ngrok-setup" style="display:none;">
+          <div class="ngrok-box">
+            <h3>🌐 Remote Play Setup</h3>
+            <p>To let players join from any network, you'll need a free ngrok auth token. Here's how:</p>
+            <ol class="ngrok-steps">
+              <li>Go to <strong>ngrok.com</strong> and sign up for a free account</li>
+              <li>Once logged in, go to <strong>Your Authtoken</strong> in the left sidebar</li>
+              <li>Click <strong>Copy</strong> to copy your auth token</li>
+              <li>Paste it below and click <strong>Connect</strong></li>
+            </ol>
+            <div class="ngrok-form">
+              <input type="text" id="ngrok-token-input" placeholder="Paste your ngrok auth token" autocomplete="off">
+              <button id="btn-save-token" class="btn btn-primary btn-small">Connect</button>
+            </div>
+            <div id="ngrok-error" class="error-msg"></div>
+            <p class="ngrok-skip">
+              <button id="btn-skip-ngrok" class="btn-link">Skip — local network only</button>
+            </p>
+          </div>
+        </div>
+
+        <h2>Select a Game</h2>
+        <div id="game-list" class="game-list"></div>
+        <button id="btn-load-game" class="btn btn-primary" disabled>Start Game</button>
+      </div>
+    </div>
+
+    <!-- LOBBY PAGE -->
+    <div id="page-lobby" class="page">
+      <div class="lobby-container">
+        <h1 class="jeopardy-title">JEOPARDY!</h1>
+        <div class="join-url-box">
+          <p>Players join at:</p>
+          <div class="url-display">
+            <span id="join-url"></span>
+            <button id="btn-copy-url" class="btn btn-small" title="Copy to clipboard">📋</button>
+          </div>
+          <div id="local-url-fallback" class="local-url-fallback" style="display:none;">
+            <p class="fallback-label">Local network:</p>
+            <span id="join-url-local"></span>
+          </div>
+        </div>
+        <div class="players-box">
+          <h3>Players (<span id="player-count">0</span>/5)</h3>
+          <div id="player-list" class="player-list"></div>
+        </div>
+        <button id="btn-start-game" class="btn btn-primary" disabled>Start Game</button>
+      </div>
+    </div>
+
+    <!-- GAME BOARD -->
+    <div id="page-board" class="page">
+      <div class="board-layout">
+        <div id="game-board" class="game-board"></div>
+        <div id="player-cards" class="player-cards"></div>
+      </div>
+      <button id="btn-final-jeopardy" class="btn btn-final-link">Final Jeopardy →</button>
+
+      <!-- Question Overlay -->
+      <div id="question-overlay" class="overlay" style="display:none;">
+        <div class="overlay-content">
+          <div class="question-category" id="overlay-category"></div>
+          <div class="question-value" id="overlay-value"></div>
+          <div class="question-text" id="overlay-question"></div>
+          <div class="answer-text" id="overlay-answer" style="display:none;"></div>
+          <div class="buzz-status" id="buzz-status"></div>
+          <div class="overlay-controls" id="overlay-controls">
+            <button id="btn-reopen-buzz" class="btn btn-secondary">Re-Open Buzzers</button>
+            <button id="btn-reveal-answer" class="btn btn-primary">Reveal Answer</button>
+          </div>
+          <div class="mark-controls" id="mark-controls" style="display:none;">
+            <div id="mark-buttons" class="player-name-bank"></div>
+            <div class="post-answer-controls">
+              <button id="btn-close-question" class="btn btn-primary">Next Question</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINAL JEOPARDY LOBBY -->
+    <div id="page-final-lobby" class="page">
+      <div class="final-container">
+        <h1 class="jeopardy-title">FINAL JEOPARDY!</h1>
+        <div class="final-category" id="final-category"></div>
+        <h3>Waiting for wagers...</h3>
+        <div id="wager-status" class="wager-status"></div>
+        <button id="btn-start-final-q" class="btn btn-primary" disabled>Show Question</button>
+      </div>
+    </div>
+
+    <!-- FINAL JEOPARDY QUESTION -->
+    <div id="page-final-question" class="page">
+      <div class="final-container">
+        <h1 class="jeopardy-title">FINAL JEOPARDY!</h1>
+        <div class="final-category" id="final-q-category"></div>
+        <div class="final-question-text" id="final-question-text"></div>
+        <h3>Waiting for answers...</h3>
+        <div id="answer-status" class="answer-status"></div>
+        <button id="btn-start-final-results" class="btn btn-primary" disabled>Reveal Answers</button>
+      </div>
+    </div>
+
+    <!-- FINAL JEOPARDY RESULTS -->
+    <div id="page-final-results" class="page">
+      <div class="final-container">
+        <h1 class="jeopardy-title">FINAL JEOPARDY!</h1>
+        <div class="reveal-card" id="reveal-card">
+          <div class="reveal-name" id="reveal-name"></div>
+          <div class="reveal-answer" id="reveal-answer"></div>
+          <div class="reveal-wager" id="reveal-wager"></div>
+          <div class="reveal-controls">
+            <button id="btn-final-correct" class="btn btn-correct">✓ Correct</button>
+            <button id="btn-final-wrong" class="btn btn-wrong">✗ Wrong</button>
+          </div>
+          <div class="reveal-score" id="reveal-score"></div>
+        </div>
+        <button id="btn-next-reveal" class="btn btn-primary">Next Player</button>
+      </div>
+    </div>
+
+    <!-- GAME RESULTS -->
+    <div id="page-game-results" class="page">
+      <div class="results-container">
+        <h1 class="jeopardy-title">GAME OVER!</h1>
+        <div class="winner-display" id="winner-display"></div>
+        <div id="final-scores" class="final-scores"></div>
+        <button id="btn-play-again" class="btn btn-primary">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/public/host.js"></script>
+</body>
+</html>

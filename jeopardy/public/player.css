@@ -1,0 +1,347 @@
+/* === JEOPARDY PLAYER STYLES === */
+/* Override Pico defaults for our custom theme */
+:root {
+  --pico-font-family: 'Libre Franklin', Arial, sans-serif;
+  --pico-background-color: #060CE9;
+  --pico-color: #FFFFFF;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Libre+Franklin:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Libre Franklin', Arial, sans-serif;
+  background: #060CE9;
+  color: #FFFFFF;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.page {
+  display: none;
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.page.active { display: flex; }
+
+.jeopardy-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 2.5rem;
+  color: #FFCC00;
+  text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+  text-align: center;
+  letter-spacing: 0.15em;
+  margin-bottom: 1.5rem;
+}
+
+.btn {
+  padding: 14px 36px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255,255,255,0.05) 30%,
+    rgba(255,255,255,0.25) 50%,
+    rgba(255,255,255,0.05) 70%,
+    transparent 100%
+  );
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+.btn:hover::after {
+  left: 120%;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn:disabled::after {
+  display: none;
+}
+.btn-primary {
+  background: linear-gradient(180deg, #FFD633 0%, #FFCC00 40%, #E6B800 100%);
+  color: #060CE9;
+  box-shadow: 0 2px 8px rgba(255,204,0,0.3), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFE066 0%, #FFD633 40%, #FFCC00 100%);
+  box-shadow: 0 4px 16px rgba(255,204,0,0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.btn-small {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+.btn-icon {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+/* --- JOIN PAGE --- */
+.join-container {
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+.join-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 1rem;
+}
+.join-form input {
+  padding: 14px 20px;
+  font-size: 1.2rem;
+  border: 3px solid #FFCC00;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.3);
+  color: #FFF;
+  text-align: center;
+  outline: none;
+}
+.join-form input::placeholder {
+  color: rgba(255,255,255,0.4);
+}
+.join-form input:focus {
+  border-color: #FFD633;
+  box-shadow: 0 0 10px rgba(255,204,0,0.3);
+}
+.error-msg {
+  color: #FF4136;
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+/* --- LOBBY --- */
+.lobby-container {
+  text-align: center;
+  width: 90%;
+  max-width: 400px;
+}
+.player-name-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #FFCC00;
+  margin-bottom: 1rem;
+}
+.name-edit-form {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.name-edit-form input {
+  padding: 8px 16px;
+  font-size: 1rem;
+  border: 2px solid #FFCC00;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.3);
+  color: #FFF;
+  outline: none;
+}
+.wait-message {
+  font-size: 1.1rem;
+  opacity: 0.7;
+  margin-top: 2rem;
+}
+
+/* --- GAME REMOTE --- */
+.remote-container {
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  overflow: hidden;
+}
+.player-info {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.player-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.player-score {
+  font-size: 2rem;
+  color: #FFCC00;
+  font-family: 'Anton', sans-serif;
+}
+.buzz-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.buzz-button {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FF4136, #CC0000);
+  border: 6px solid #990000;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset 0 -4px 8px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.buzz-button:active:not(:disabled) {
+  transform: scale(0.95);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 -2px 4px rgba(0,0,0,0.3);
+}
+.buzz-button:disabled {
+  background: radial-gradient(circle at 35% 35%, #666, #444);
+  border-color: #333;
+  cursor: not-allowed;
+}
+.buzz-text {
+  font-family: 'Anton', sans-serif;
+  font-size: 2.5rem;
+  color: #FFF;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  letter-spacing: 0.1em;
+}
+.buzz-feedback {
+  font-size: 1.1rem;
+  min-height: 1.5rem;
+  font-weight: 700;
+  color: #FFCC00;
+}
+
+/* --- FINAL JEOPARDY --- */
+.final-container {
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 20px 0;
+}
+.wager-form, .answer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 1.5rem;
+}
+.wager-form label, .answer-form label {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.wager-form input, .answer-form input {
+  padding: 14px 20px;
+  font-size: 1.2rem;
+  border: 3px solid #FFCC00;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.3);
+  color: #FFF;
+  text-align: center;
+  outline: none;
+}
+.wager-form input:focus, .answer-form input:focus {
+  border-color: #FFD633;
+  box-shadow: 0 0 10px rgba(255,204,0,0.3);
+}
+.max-wager {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+.final-question {
+  font-size: 1.3rem;
+  line-height: 1.5;
+  margin: 1rem 0;
+  padding: 16px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+}
+
+/* --- FINAL RESULTS --- */
+.player-final-review {
+  margin-top: 1.5rem;
+  text-align: left;
+}
+.review-item {
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  margin: 8px 0;
+}
+.review-label {
+  font-weight: 700;
+  color: #FFCC00;
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+.review-value {
+  font-size: 1.1rem;
+}
+
+/* --- DISCONNECTED --- */
+.disconnected-icon {
+  font-size: 4rem;
+  margin: 1.5rem 0;
+}
+.disconnected-msg {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.disconnected-sub {
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+/* --- GAME RESULTS --- */
+.result-msg {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 1.5rem 0;
+  font-family: 'Anton', sans-serif;
+  letter-spacing: 0.05em;
+}
+.result-win {
+  color: #FFCC00;
+  text-shadow: 0 0 20px rgba(255,204,0,0.5);
+}
+.result-lose {
+  color: rgba(255,255,255,0.7);
+}
