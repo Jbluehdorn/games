@@ -2,6 +2,18 @@ const { app, BrowserWindow } = require('electron');
 const path = require('path');
 const { createServer } = require('./server');
 
+try {
+  require('electron-reloader')(module, {
+    watchRenderer: true,
+    ignore: [
+      path.join(__dirname, 'games'),
+      path.join(__dirname, 'images'),
+      path.join(__dirname, 'node_modules'),
+      path.join(__dirname, '.ngrok-config.json')
+    ]
+  });
+} catch (_) {}
+
 let mainWindow;
 let server;
 

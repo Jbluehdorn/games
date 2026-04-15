@@ -1,12 +1,12 @@
 {
-    "title": "Classic Trivia Night",
+    "title": "Test Game Config",
     "categories": [
         {
             "title": "Potent Potables",
             "questions": {
                 "100": {
                     "question": "This cocktail combines vodka, coffee liqueur, and cream.",
-                    "answer": "What is a White Russian?"
+                    "answer": "What is White Russian?"
                 },
                 "200": {
                     "question": "This Mexican spirit is made from the blue agave plant.",

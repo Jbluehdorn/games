@@ -192,8 +192,9 @@ socket.on('player-state-update', (state) => {
       document.getElementById('gr-player-score').textContent = `$${state.score.toLocaleString()}`;
       const resultMsg = document.getElementById('gr-result-msg');
       if (state.isWinner) {
-        resultMsg.textContent = '🏆 You won! 🏆';
+        resultMsg.innerHTML = '<i data-lucide="trophy" style="width:28px;height:28px;color:#FFCC00;vertical-align:middle;margin-right:8px;"></i>You won!<i data-lucide="trophy" style="width:28px;height:28px;color:#FFCC00;vertical-align:middle;margin-left:8px;"></i>';
         resultMsg.className = 'result-msg result-win';
+        if (window.lucide) lucide.createIcons();
       } else {
         resultMsg.textContent = `${state.winnerName} wins!`;
         resultMsg.className = 'result-msg result-lose';

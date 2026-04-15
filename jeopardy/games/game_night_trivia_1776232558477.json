@@ -1,0 +1,172 @@
+{
+    "title": "Game Night Trivia",
+    "categories": [
+        {
+            "title": "Animals Crossing",
+            "questions": {
+                "100": {
+                    "question": "This tanuki is often criticized for his predatory loan practices.",
+                    "answer": "Who is Tom Nook?"
+                },
+                "200": {
+                    "question": "In this DLC, players are invited to design dream homes for various villagers.",
+                    "answer": "What is Happy Homes Paradise?"
+                },
+                "300": {
+                    "question": "This otter will ask you for a scallop before laying some deep truths on you.",
+                    "answer": "Who is Pascal?"
+                },
+                "400": {
+                    "question": "Each morning, up to four of these will appear on your island.",
+                    "answer": "What is a fossil?"
+                },
+                "500": {
+                    "question": "This burrowing bug is the only subterranean insect in ACNH.",
+                    "answer": "What is a mole cricket?"
+                }
+            }
+        },
+        {
+            "title": "Dance Dance Revolution!",
+            "questions": {
+                "100": {
+                    "question": "This dance was made popular in 1989 as the dance to Marcia Griffiths' hit song \"Electric Boogie\".",
+                    "answer": "What is the Electric Slide?"
+                },
+                "200": {
+                    "question": "In this dance, you have to punch and then crank back three times from left to right.",
+                    "answer": "What is the Soulja Boy?"
+                },
+                "300": {
+                    "question": "In this 2004, Jon Heder danced at the school talent show to the song \"Canned Heat\" by Jamiroquai. ",
+                    "answer": "What is Napoleon Dynamite?"
+                },
+                "400": {
+                    "question": "Alberto Perez is said to have accidentally invented this dance fitness program when he forgot his regular aerobics music for a class and improvised by using a salsa and merengue tape he had in his backpack.",
+                    "answer": "What is Zumba?"
+                },
+                "500": {
+                    "question": "NFL wide receiver Victor Cruz became a hit in 2011 when he debuted this popular Cuban dance as his new touchdown celebration.",
+                    "answer": "What is the Cha-cha?"
+                }
+            }
+        },
+        {
+            "title": "Pop Punk's Not Dead!",
+            "questions": {
+                "100": {
+                    "question": "This South California trio compared spiders eating their prey to calling someone that they missed. ",
+                    "answer": "Who is Blink-182?"
+                },
+                "200": {
+                    "question": "In 1995, this band received nine MTV Music Award nominations for their song \"Basket Case\". They won none of them.",
+                    "answer": "Who is Green Day?"
+                },
+                "300": {
+                    "question": "This Fall Out Boy bassist went got some unexpected exposure in 2006 when photos of his genitals circulated online.",
+                    "answer": "Who is Pete Wentz?"
+                },
+                "400": {
+                    "question": "This band was formed after frontman Gerard Way witnessed the attacks of 9/11 first hand.",
+                    "answer": "Who is My Chemical Romance?"
+                },
+                "500": {
+                    "question": "This \"actor\" got his start as the frontman for 30 Seconds to Mars.",
+                    "answer": "Who is Jared Leto?"
+                }
+            }
+        },
+        {
+            "title": "Island Kine Grindz",
+            "questions": {
+                "100": {
+                    "question": "",
+                    "answer": "What is poi?",
+                    "image": "/images/1776233657055_poi.jpg"
+                },
+                "200": {
+                    "question": "",
+                    "answer": "What is saimin?",
+                    "image": "/images/1776233672917_Saimin.jpg"
+                },
+                "300": {
+                    "question": "",
+                    "answer": "What is ono?",
+                    "image": "/images/1776233691660_ono.png"
+                },
+                "400": {
+                    "question": "",
+                    "answer": "What is liliko'i?",
+                    "image": "/images/1776233706049_lilikoi.png"
+                },
+                "500": {
+                    "question": "",
+                    "answer": "What is tripe stew?",
+                    "image": "/images/1776233721227_tripestew.jpg"
+                }
+            },
+            "type": "photo"
+        },
+        {
+            "title": "Who's that Pokemon?",
+            "questions": {
+                "100": {
+                    "question": "",
+                    "answer": "What is a Pikachu?",
+                    "image": "/images/1776233737850_pikachu.png"
+                },
+                "200": {
+                    "question": "",
+                    "answer": "What is a Charizard?",
+                    "image": "/images/1776233756865_Charizard.png"
+                },
+                "300": {
+                    "question": "",
+                    "answer": "What is a Weezing?",
+                    "image": "/images/1776233774522_weezing.png"
+                },
+                "400": {
+                    "question": "",
+                    "answer": "What is a magikarp?",
+                    "image": "/images/1776233788698_magikarp.png"
+                },
+                "500": {
+                    "question": "",
+                    "answer": "What is a voltorb?",
+                    "image": "/images/1776233801870_voltorb.png"
+                }
+            },
+            "type": "photo"
+        },
+        {
+            "title": "Youtube in the Aughts",
+            "questions": {
+                "100": {
+                    "question": "In 2007, Chris Crocker pleaded that we leave this celebrity singer alone.",
+                    "answer": "Who is Britney Spears?"
+                },
+                "200": {
+                    "question": "This baritone singer created the hit song \"Chocolate Rain\" out of his Minneapolis apartment.",
+                    "answer": "Who is Tay Zonday?"
+                },
+                "300": {
+                    "question": "This is the reason that you should \"hide yo' kids, hide yo' wife\".",
+                    "answer": "What is \"they rapin' errybody out here\"?"
+                },
+                "400": {
+                    "question": "This mythical creature was thought to have been seen in a newscast from Mobile, Alabama that was uploaded to YouTube in 2006.",
+                    "answer": "What is a leprechaun?"
+                },
+                "500": {
+                    "question": "This 19-second clip was the first ever video uploaded to YouTube in 2005.",
+                    "answer": "What is \"Me at the zoo\"?"
+                }
+            }
+        }
+    ],
+    "final_jeopardy": {
+        "category": "Celebrity Ice Cream flavors",
+        "question": "This Ben and Jerry's ice cream flavor featuring vanilla ice cream with fudge-covered waffle cone pieces and a caramel swirl was created in honor of Stephen Colbert.",
+        "answer": "What is Americone Dream?"
+    }
+}

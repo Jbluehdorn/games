@@ -17,7 +17,7 @@
         <!-- Ngrok setup (shown only if no token) -->
         <div id="ngrok-setup" class="ngrok-setup" style="display:none;">
           <div class="ngrok-box">
-            <h3>🌐 Remote Play Setup</h3>
+            <h3><i data-lucide="globe" style="width:18px;height:18px;vertical-align:middle;margin-right:6px;"></i>Remote Play Setup</h3>
             <p>To let players join from any network, you'll need a free ngrok auth token. Here's how:</p>
             <ol class="ngrok-steps">
               <li>Go to <strong>ngrok.com</strong> and sign up for a free account</li>
@@ -37,20 +37,32 @@
         </div>
 
         <h2>Select a Game</h2>
-        <div id="game-list" class="game-list"></div>
-        <button id="btn-load-game" class="btn btn-primary" disabled>Start Game</button>
+        <div class="file-browser">
+          <div class="file-browser-toolbar">
+            <input type="text" id="game-search" class="file-search" placeholder="Search..." autocomplete="off">
+            <button id="btn-add-game" class="file-toolbar-btn" title="New Game"><i data-lucide="plus" style="width:16px;height:16px;"></i></button>
+            <button id="btn-edit-game" class="file-toolbar-btn" title="Edit" disabled><i data-lucide="pencil" style="width:14px;height:14px;"></i></button>
+            <button id="btn-delete-game" class="file-toolbar-btn file-toolbar-danger" title="Delete" disabled><i data-lucide="trash-2" style="width:14px;height:14px;"></i></button>
+          </div>
+          <div class="file-browser-list" id="game-table-body"></div>
+          <div class="file-browser-footer">
+            <span id="game-count" class="file-count"></span>
+            <button id="btn-load-game" class="btn btn-primary" disabled>Start Game</button>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- LOBBY PAGE -->
     <div id="page-lobby" class="page">
+      <button id="btn-lobby-back" class="lobby-back-btn">← Back</button>
       <div class="lobby-container">
         <h1 class="jeopardy-title">JEOPARDY!</h1>
         <div class="join-url-box">
           <p>Players join at:</p>
           <div class="url-display">
             <span id="join-url"></span>
-            <button id="btn-copy-url" class="btn btn-small" title="Copy to clipboard">📋</button>
+            <button id="btn-copy-url" class="btn btn-small" title="Copy to clipboard"><i data-lucide="clipboard" class="btn-lucide"></i></button>
           </div>
           <div id="local-url-fallback" class="local-url-fallback" style="display:none;">
             <p class="fallback-label">Local network:</p>
@@ -76,8 +88,6 @@
       <!-- Question Overlay -->
       <div id="question-overlay" class="overlay" style="display:none;">
         <div class="overlay-content">
-          <div class="question-category" id="overlay-category"></div>
-          <div class="question-value" id="overlay-value"></div>
           <div class="question-text" id="overlay-question"></div>
           <div class="answer-text" id="overlay-answer" style="display:none;"></div>
           <div class="buzz-status" id="buzz-status"></div>
@@ -99,7 +109,6 @@
     <div id="page-final-lobby" class="page">
       <div class="final-container">
         <h1 class="jeopardy-title">FINAL JEOPARDY!</h1>
-        <div class="final-category" id="final-category"></div>
         <h3>Waiting for wagers...</h3>
         <div id="wager-status" class="wager-status"></div>
         <button id="btn-start-final-q" class="btn btn-primary" disabled>Show Question</button>
@@ -110,7 +119,6 @@
     <div id="page-final-question" class="page">
       <div class="final-container">
         <h1 class="jeopardy-title">FINAL JEOPARDY!</h1>
-        <div class="final-category" id="final-q-category"></div>
         <div class="final-question-text" id="final-question-text"></div>
         <h3>Waiting for answers...</h3>
         <div id="answer-status" class="answer-status"></div>
@@ -145,9 +153,78 @@
         <button id="btn-play-again" class="btn btn-primary">Play Again</button>
       </div>
     </div>
+
+    <!-- EDITOR PAGE -->
+    <div id="page-editor" class="page">
+      <div class="editor-layout">
+        <div class="editor-topbar">
+          <button id="btn-editor-back" class="editor-back-btn">← Back</button>
+          <span class="editor-topbar-title" id="editor-topbar-title"></span>
+        </div>
+        <div class="editor-columns">
+          <div class="editor-sidebar">
+            <div class="sidebar-item sidebar-item-active" id="sidebar-game-config" data-section="game-config">
+              Game Config
+            </div>
+            <div id="sidebar-categories"></div>
+          </div>
+          <div class="editor-content" id="editor-content">
+            <div class="editor-placeholder">Select an item from the sidebar to begin editing.</div>
+          </div>
+        </div>
+        <div class="editor-save-bar" id="editor-save-bar">
+          <button id="btn-editor-discard" class="btn btn-secondary btn-small" disabled>Discard Changes</button>
+          <button id="btn-editor-save-all" class="btn btn-primary btn-small" disabled>Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unsaved Changes Modal -->
+  <div id="modal-unsaved" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+      <div class="modal-title">Unsaved Changes</div>
+      <div class="modal-body">
+        Are you sure you want to go back? Changes will not be saved.
+      </div>
+      <div class="modal-actions">
+        <button id="btn-unsaved-leave" class="btn btn-secondary">Go back without saving</button>
+        <button id="btn-unsaved-save" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Invalid Save Warning Modal -->
+  <div id="modal-invalid-save" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+      <div class="modal-title" style="color:#FF4136;">Incomplete Game Config</div>
+      <div class="modal-body">
+        This game has missing questions, answers, or titles. It will be saved but <strong>cannot be used to play</strong> until all fields are filled in.
+      </div>
+      <div class="modal-actions">
+        <button id="btn-invalid-cancel" class="btn btn-secondary">Go Back</button>
+        <button id="btn-invalid-save" class="btn btn-wrong">Save Anyway</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="modal-delete" class="modal-overlay" style="display:none;">
+    <div class="modal-box">
+      <div class="modal-title">Delete Game</div>
+      <div class="modal-body">
+        Are you sure you want to delete <strong id="modal-delete-name"></strong>?
+      </div>
+      <div class="modal-actions">
+        <button id="btn-modal-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="btn-modal-confirm" class="btn btn-wrong">Delete</button>
+      </div>
+    </div>
   </div>
 
   <script src="/socket.io/socket.io.js"></script>
+  <script src="/public/lucide.min.js"></script>
   <script src="/public/host.js"></script>
+  <script>lucide.createIcons();</script>
 </body>
 </html>

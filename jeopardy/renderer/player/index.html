@@ -27,7 +27,7 @@
         <h1 class="jeopardy-title">JEOPARDY!</h1>
         <div class="player-name-display">
           <span id="lobby-player-name"></span>
-          <button id="btn-edit-name" class="btn-icon" title="Edit name">✏️</button>
+          <button id="btn-edit-name" class="btn-icon" title="Edit name"><i data-lucide="pencil" style="width:16px;height:16px;"></i></button>
         </div>
         <div id="name-edit-form" class="name-edit-form" style="display:none;">
           <input type="text" id="edit-name-input" maxlength="20" autocomplete="off">
@@ -134,7 +134,7 @@
     <div id="page-disconnected" class="page">
       <div class="final-container">
         <h1 class="jeopardy-title">JEOPARDY!</h1>
-        <div class="disconnected-icon">📡</div>
+        <div class="disconnected-icon"><i data-lucide="wifi-off" style="width:64px;height:64px;"></i></div>
         <p class="disconnected-msg">Connection lost...</p>
         <p class="disconnected-sub">The host may have ended the game.</p>
       </div>
@@ -142,6 +142,8 @@
   </div>
 
   <script src="/socket.io/socket.io.js"></script>
+  <script src="/public/lucide.min.js"></script>
   <script src="/public/player.js"></script>
+  <script>lucide.createIcons();</script>
 </body>
 </html>

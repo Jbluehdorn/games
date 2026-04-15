@@ -89,7 +89,8 @@ class GameState {
       category: categoryTitle,
       value: parseInt(value),
       question: question.question,
-      answer: question.answer
+      answer: question.answer,
+      image: question.image || null
     };
     this.buzzes = [];
     this.buzzingOpen = true;

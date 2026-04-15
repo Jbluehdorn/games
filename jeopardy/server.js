@@ -58,7 +58,9 @@ function createServer() {
   const game = new GameState();
 
   // Serve static files
+  app.use(express.json({ limit: '15mb' }));
   app.use('/public', express.static(path.join(__dirname, 'public')));
+  app.use('/images', express.static(path.join(__dirname, 'images')));
 
   // Host pages
   app.get('/host', (req, res) => {
@@ -77,11 +79,88 @@ function createServer() {
       const files = fs.readdirSync(gamesDir).filter(f => f.endsWith('.json'));
       const games = files.map(f => {
         const data = JSON.parse(fs.readFileSync(path.join(gamesDir, f), 'utf8'));
-        return { file: f, title: data.title || f };
+        const valid = validateGameData(data);
+        return { file: f, title: data.title || f, valid };
       });
       res.json(games);
     } catch (e) {
       res.json([]);
+    }
+  });
+
+  function validateGameData(data) {
+    if (!data.title || !data.title.trim()) return false;
+    if (!data.categories || data.categories.length < 6) return false;
+    for (const cat of data.categories) {
+      if (!cat.title || !cat.title.trim()) return false;
+      const isPhoto = cat.type === 'photo';
+      const q = cat.questions || {};
+      for (const val of ['100','200','300','400','500']) {
+        if (!q[val]) return false;
+        if (isPhoto) {
+          if (!q[val].image) return false;
+        } else {
+          if (!q[val].question?.trim()) return false;
+        }
+        if (!q[val].answer?.trim()) return false;
+      }
+    }
+    const fj = data.final_jeopardy;
+    if (!fj || !fj.category?.trim() || !fj.question?.trim() || !fj.answer?.trim()) return false;
+    return true;
+  }
+
+  // API: delete a game file
+  app.delete('/api/games/:filename', (req, res) => {
+    const filePath = path.join(__dirname, 'games', req.params.filename);
+    try {
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath);
+        res.json({ success: true });
+      } else {
+        res.status(404).json({ error: 'File not found' });
+      }
+    } catch (e) {
+      res.status(500).json({ error: e.message });
+    }
+  });
+
+  // API: get a single game's full data
+  app.get('/api/games/:filename', (req, res) => {
+    const filePath = path.join(__dirname, 'games', req.params.filename);
+    try {
+      const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+      res.json(data);
+    } catch (e) {
+      res.status(404).json({ error: 'File not found' });
+    }
+  });
+
+  // API: save a game file
+  app.put('/api/games/:filename', (req, res) => {
+    const filePath = path.join(__dirname, 'games', req.params.filename);
+    try {
+      fs.writeFileSync(filePath, JSON.stringify(req.body, null, 4), 'utf8');
+      res.json({ success: true });
+    } catch (e) {
+      res.status(500).json({ error: e.message });
+    }
+  });
+
+  // API: upload an image (base64)
+  app.post('/api/upload-image', (req, res) => {
+    const { data, filename } = req.body;
+    if (!data || !filename) return res.status(400).json({ error: 'Missing data or filename' });
+
+    try {
+      const ext = path.extname(filename).toLowerCase();
+      const safeName = Date.now() + '_' + filename.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const filePath = path.join(__dirname, 'images', safeName);
+      const base64Data = data.replace(/^data:image\/\w+;base64,/, '');
+      fs.writeFileSync(filePath, Buffer.from(base64Data, 'base64'));
+      res.json({ success: true, path: `/images/${safeName}` });
+    } catch (e) {
+      res.status(500).json({ error: e.message });
     }
   });
 
@@ -110,7 +189,6 @@ function createServer() {
   });
 
   // API: save ngrok auth token and start tunnel
-  app.use(express.json());
   app.post('/api/ngrok/auth', async (req, res) => {
     const { authtoken } = req.body;
     if (!authtoken) return res.status(400).json({ error: 'Token required' });
