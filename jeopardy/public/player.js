@@ -14,11 +14,32 @@ const playerAudio = {
   correct: new Audio('/public/audio/correct.mp3'),
   wrong: new Audio('/public/audio/wrong.mp3')
 };
+let audioUnlocked = false;
+
+function unlockAudio() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  // Silently unlock audio on mobile by playing a tiny silent buffer
+  Object.values(playerAudio).forEach(a => {
+    a.volume = 0;
+    a.play().then(() => {
+      a.pause();
+      a.currentTime = 0;
+      a.volume = 1;
+    }).catch(() => {
+      a.volume = 1;
+    });
+  });
+}
 
 function playSound(sound) {
   sound.currentTime = 0;
   sound.play().catch(() => {});
 }
+
+// Unlock audio on any user interaction
+document.addEventListener('touchstart', unlockAudio, { once: true });
+document.addEventListener('click', unlockAudio, { once: true });
 
 // --- PAGE MANAGEMENT ---
 function showPage(pageId) {
@@ -123,7 +144,7 @@ socket.on('player-state-update', (state) => {
   // Determine which page to show
   let page = state.phase;
   if (state.phase === 'config') {
-    page = 'join';
+    page = 'no-game';
   }
 
   showPage(page);

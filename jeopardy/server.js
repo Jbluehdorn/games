@@ -329,7 +329,11 @@ function createServer() {
 
     socket.on('host-play-again', () => {
       game.reset();
-      broadcastState();
+      io.emit('state-update', { host: game.getHostState() });
+      io.emit('player-state-update', { phase: 'no-game' });
+      // Clear socket mappings
+      Object.keys(socketToPersistent).forEach(k => delete socketToPersistent[k]);
+      Object.keys(persistentToSocket).forEach(k => delete persistentToSocket[k]);
     });
 
     // --- PLAYER EVENTS ---

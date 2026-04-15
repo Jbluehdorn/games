@@ -306,7 +306,7 @@ class GameState {
 
   getPlayerState(socketId) {
     const player = this.players[socketId];
-    if (!player) return { phase: 'join' };
+    if (!player) return { phase: 'no-game' };
 
     const winner = this.phase === 'game-results' ? this.getWinner() : null;
 
