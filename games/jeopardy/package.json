@@ -1,7 +1,14 @@
 {
   "name": "jeopardy",
   "version": "1.0.0",
-  "description": "",
+  "description": "A multiplayer Jeopardy game with host display and mobile buzzer support",
+  "launcher": {
+    "displayName": "Jeopardy!",
+    "description": "Host a Jeopardy-style trivia game. Players join via mobile devices to buzz in and answer.",
+    "icon": null,
+    "minPlayers": 2,
+    "maxPlayers": 6
+  },
   "main": "main.js",
   "scripts": {
     "start": "electron .",
